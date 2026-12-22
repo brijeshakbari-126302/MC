@@ -1,0 +1,55 @@
+package com.ba.menu;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends Activity {
+
+    TextView textView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        textView = findViewById(R.id.textView);
+
+        textView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String[] options = {"Wanted to Save", "Wanted to Delete"};
+
+                AlertDialog.Builder builder =
+                        new AlertDialog.Builder(MainActivity.this);
+
+                builder.setItems(options, (dialog, which) -> {
+
+                    if (which == 0) {
+
+                        Toast.makeText(
+                                MainActivity.this,
+                                "HALA MADRID Saved Successfully",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                    } else if (which == 1) {
+
+                        Toast.makeText(
+                                MainActivity.this,
+                                "HALA MADRID Deleted Successfully",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                    }
+
+                });
+
+                builder.show();
+            }
+        });
+    }
+}
